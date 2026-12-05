@@ -1,0 +1,230 @@
+\begin{frame}
+    \frametitle{Обозначения: параметры заказов}
+    \textbf{Множество заказов} $O = \{o_1,\ldots,o_Q\}$, где каждый заказ:
+    \[
+    o_i = (w_i,\;q_i,\;h_i,\;f_i,\;p_i,\;l_i,\;g_i)
+    \]
+    \begin{itemize}
+        \item $w_i$~--- ширина рулона, мм (определяет схему раскроя)
+        \item $q_i$~--- требуемое количество рулонов
+        \item $h_i$~--- срок исполнения (дата и~время)
+        \item $f_i\in[1,U]$~--- номер марки бумаги
+        \item $p_i$~--- плотность бумаги (г/м$^2$)
+        \item $l_i$~--- количество слоёв (число тамбуров на~ПРС одновременно)
+        \item $g_i\in\{0,1\}$~--- индикатор: $1$~--- заказ для~БРС (узкий формат)
+    \end{itemize}
+    \vspace{0.1cm}
+    $Q$~--- количество заказов;\ $U$~--- количество марок бумаги
+
+    \textbf{Константы:} $B=\{b_1,\ldots,b_U\}$~--- времена смены марок, с ($b_f$~--- время перехода на~марку~$f$);\quad $V$~--- кромка, мм;\quad $H$~--- начало производства (дата и время)
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Обозначения: параметры оборудования}
+    \small
+    \textbf{БДМ} $M=\{m_1,\ldots,m_I\}$, где $m_i=({w^m}_i,\,{v^m}_i,\,{g^m}_i)$:
+    \begin{itemize}
+        \item ${w^m}_i$~--- ширина выпускаемого тамбура, мм (задаёт верхнюю границу раскроя)
+        \item ${v^m}_i$~--- время производства одного тамбура, с
+        \item ${g^m}_i$~--- время смены плотности на~1~г/м$^2$, с
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{ПРС} $C=\{c_1,\ldots,c_J\}$, где $c_i=({w^c}_i,\,{n^c}_i,\,{v^c}_i,\,{k^c}_i,\,{g^c}_i)$:
+    \begin{itemize}
+        \item ${w^c}_i$~--- максимальная ширина обрабатываемого тамбура, мм
+        \item ${n^c}_i$~--- количество ножей (макс.\ число форматов в~раскрое)
+        \item ${v^c}_i$~--- время нарезки одного слоя, с
+        \item ${k^c}_i$~--- время перестановки одного ножа, с
+        \item ${g^c}_i\in\{0,1\}$~--- индикатор: $1$~--- это БРС
+    \end{itemize}
+    \textbf{Склады полуфабрикатов} $T=\{t_1,\ldots,t_K\}$, где $t_i=({r^T}_i,\,{u^T}_i)$:
+    \begin{itemize}
+        \item ${r^T}_i$~--- максимальная допустимая ширина тамбура на~складе полуфабрикатов, мм
+        \item ${u^T}_i$~--- максимальное количество полуфабрикатов (ёмкость)
+    \end{itemize}
+    \textbf{Помещения} $S$: взаимодействующие БДМ, склады полуфабрикатов и~ПРС/БРС должны находиться в~одном цехе.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Обозначения: план выпуска тамбуров}
+    Требуется найти план, объединяющий выпуск тамбуров, схемы раскроя и~расписание операций, при минимизации критериев целевой функции:
+    \[
+        \boxed{G = \bigl(\,\overline{\overline{X}},\;\overline{\overline{Y}},\;\overline{\overline{Z}}\,\bigr) \quad\longrightarrow\quad \mu(\overline{\overline{Y}})\to\min}
+        \]
+        
+        \vspace{0.2cm}
+        \textbf{План производства} $\overline{\overline{X}} = \{\overline{X}_1,\ldots,\overline{X}_I\}$~--- для каждой из~$I$ БДМ:
+        \[
+            X_{i,j} = \bigl(\,{w^X}_{i,j},\;\;{f^X}_{i,j},\;\;{p^X}_{i,j}\,\bigr)
+            \]
+            \begin{itemize}
+                \item ${w^X}_{i,j}$~--- ширина тамбура, мм; совпадает с~шириной БДМ: ${w^X}_{i,j}={w^m}_i$
+                \item ${f^X}_{i,j} \in [1,U]$~--- номер марки бумаги
+                \item ${p^X}_{i,j}$~--- плотность бумаги (г/м$^2$)
+            \end{itemize}
+            \vspace{0.1cm}
+            Порядок тамбуров в~$\overline{X}_i$ определяет последовательность выпуска на~$i$-й БДМ
+        \end{frame}
+        
+        \begin{frame}
+            \frametitle{Обозначения: план нарезки}
+            $\overline{\overline{Y}} = \{\overline{Y}_1,\ldots,\overline{Y}_J\}$~--- для каждого из~$J$ ПРС:
+            \[
+                Y_{i,j} = \bigl(\,{y^Y}_{i,j},\;\;{f^Y}_{i,j},\;\;{p^Y}_{i,j},\;\;{l^Y}_{i,j}\,\bigr)
+                \]
+                \begin{itemize}
+                    \item ${y^Y}_{i,j} = \{y_{i,j,1},\ldots,y_{i,j,|{y^Y}_{i,j}|}\}$~--- упорядоченный набор форматов
+                    \item Каждый формат $y_{i,j,k} = ({r^Y}_{i,j,k},\;{g^Y}_{i,j,k})$:
+                    \begin{itemize}
+                        \item ${r^Y}_{i,j,k}$~--- ширина формата, мм
+                        \item ${g^Y}_{i,j,k} \in \{0\}\cup[1,Q]$~--- номер заказа ($0$~--- промежуточный рулон для~БРС)
+                    \end{itemize}
+        \item ${f^Y}_{i,j}\in[1,U]$~--- марка бумаги раскроя
+        \item ${p^Y}_{i,j}$~--- плотность бумаги раскроя
+        \item ${l^Y}_{i,j}$~--- количество слоёв (число одновременно подаваемых тамбуров)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Обозначения: производственное расписание}
+    \small
+    Каждая операция $\overline{Z}\in\overline{\overline{Z}}$:
+    \[
+        \overline{Z} = \bigl(\,h,\;\overline{h},\;e,\;d,\;z,\;\overline{T},\;\overline{\overline{T}},\;\overline{t'}\,\bigr)
+        \]
+        \begin{itemize}
+        \item $e\in\{0,1\}$~--- тип: $e{=}0$~--- выпуск тамбура, $e{=}1$~--- нарезка на~ПРС
+        \item $d$~--- номер машины (БДМ при $e{=}0$, ПРС при $e{=}1$)
+        \item $z$~--- номер операции в~плане $d$-й машины
+        \item $h$, $\overline{h}$~--- плановые моменты начала и~окончания операции
+        \item $\overline{T}$~--- содержимое складов полуфабрикатов (доступные тамбуры)
+        \item $\overline{\overline{T}}$~--- физическое наличие и~ожидаемый выход уже запущенных операций
+        \item $\overline{t'}$~--- тамбуры, использованные при нарезке ($\varnothing$ при $e{=}0$)
+    \end{itemize}
+    \vspace{0.1cm}
+    Операция фиксирует состояние склада полуфабрикатов~--- связывает $\overline{\overline{X}}$ и~$\overline{\overline{Y}}$ во~времени
+\end{frame}
+
+\begin{frame}
+    \frametitle{Формулы критериев качества}
+    \[
+        \mu(\overline{\overline{Y}}) = \Bigl\langle \omega(\overline{\overline{Y}}),\;\varphi(\overline{\overline{Y}}),\;\tau\bigl(\overline{\overline{Y}}\bigr) \Bigr\rangle \rightarrow \min
+        \]
+        \vspace{0.1cm}
+        \textbf{1. Суммарная ширина отходов:}
+        \[
+            \omega(\overline{\overline{Y}})=\sum_{i=1}^{J}\sum_{j=1}^{|\overline{Y}_i|}
+            \left(l^Y_{i,j}{w^c}_{i}-\sum_{k=1}^{|y^Y_{i,j}|}r^Y_{i,j,k}\right)
+    \]
+    \textbf{2. Максимальное число раскроев на одном станке:}
+    \[
+    \varphi(\overline{\overline{Y}})=\max_{j=1,\ldots,J}|\overline{Y}_j|
+    \]
+    \textbf{3. Общее число перестановок ножей:}
+    \[
+    \tau(\overline{\overline{Y}})=\sum_{i=1}^{J}\sigma(i,|\overline{Y}_i|)
+    \]
+    \textbf{Лексикографический порядок:} сначала $\omega$, затем $\varphi$, при равенстве~--- $\tau$.
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Ограничения: технология и раскрой}
+    \small
+    \textbf{1. Порядок марок на БДМ:}
+    \[
+    \forall\, i,\,j:\quad {{f^X}}_{i,j} \leq {{f^X}}_{i,j + 1}.
+    \]
+
+    \textbf{2. Допустимость раскроя по ширине:}
+    \[
+    V + \sum_{k = 1}^{\left| y_{i,j} \right|}{r^Y}_{i,j,k}
+    \leq {w^c}_{i},\quad i=\overline{1,Q},\; j=\overline{1,U}.
+    \]
+
+    \textbf{Выполнение заказов:}
+    \[
+    \forall\, n \in [1,Q]:\quad
+    \sum_{i,j,k} I\bigl( {{g^Y}}_{i,j,k} = n \bigr) = q_{n}.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Ограничения: расписание}
+    \small
+    \textbf{3. Полнота расписания:}
+    \[
+    \left| \overline{\overline{Z}} \right|
+    = \sum_{i = 1}^{I}\left| {\overline{X}}_{i} \right|
+    + \sum_{i = 1}^{J}\left| {\overline{Y}}_{i} \right|.
+    \]
+
+    \textbf{4. Соблюдение сроков заказов:}
+    \[
+    \forall\,\overline{Z},\;\forall\, i \in [1,Q]:\quad
+    \overline{h} \leq h_{i}.
+    \]
+
+    \textbf{5. Каждому тамбуру соответствует операция выпуска:}
+    \[
+    \forall\, i \in [1, I],\; j \in [1,|{\overline{X}}_{i}|]:\quad
+    \exists\,\overline{Z} \in \overline{\overline{Z}}\ \text{с}\ e = 0,\; d = i,\; z = j.
+    \]
+
+    \textbf{6. Каждому раскрою соответствует операция нарезки:}
+    \[
+    \forall\, i \in [1, J],\; j \in [1,|{\overline{Y}}_{i}|]:\quad
+    \exists\,\overline{Z} \in \overline{\overline{Z}}\ \text{с}\ e = 1,\; d = i,\; z = j.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Ограничения: полуфабрикаты и склады}
+    \scriptsize
+    \textbf{7. Наличие совместимых тамбуров для нарезки:}
+    \[
+    \forall\,\overline{Z}:\quad
+    \sum_{i,j} I\!\left(
+    \sum_{k}{r^Y}_{d,z,k} + V \leq {\overline{w^T}}_{i,j}
+    \;\&\; {{f^Y}}_{d,z} = {\overline{f^T}}_{i,j}
+    \;\&\; {{p^Y}}_{d,z} = {\overline{p^T}}_{i,j}
+    \right) = {{l^Y}}_{d,z}.
+    \]
+
+    \textbf{8. Ограничения фактического содержимого склада:}
+    \[
+    {\overline{w^T}}_{i,j} \leq {r^T}_{i}\quad
+    \forall\,{\overline{t}}_{i,j} \in {\overline{t}}_{i},
+    \qquad \left| {\overline{t}}_{i} \right| \leq {u^T}_{i}.
+    \]
+
+    \textbf{9. Ограничения зарезервированного содержимого склада:}
+    \[
+    {\overline{\overline{w^T}}}_{i,j} \leq {r^T}_{i}\quad
+    \forall\,{\overline{\overline{t}}}_{i,j} \in {\overline{\overline{t}}}_{i},
+    \qquad \left| {\overline{\overline{t}}}_{i} \right| \leq {u^T}_{i}.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Ограничения: производственное помещение}
+    \small
+    \textbf{10. Взаимодействующее оборудование находится в одном помещении.}
+
+    Тамбур, произведённый на БДМ $m_d$ операцией с~$e=0$, может поступать
+    только на склад, расположенный в том же помещении:
+    \[
+    \forall\,\overline{Z}\ \text{с}\ e = 0:\quad
+    {\overline{\overline{t}}}_{i,j}\ \text{--- новый тамбур операции}
+    \;\Rightarrow\; {\rho^T}_{i} = {\rho^m}_{d}.
+    \]
+
+    При нарезке на ПРС/БРС $c_d$ операцией с~$e=1$ используемые тамбуры
+    могут изыматься только со складов того же помещения:
+    \[
+    \forall\,\overline{Z}\ \text{с}\ e = 1,\ \forall\,{\overline{t''}} \in \overline{t'}:
+    \quad {\overline{t''}} \in {\overline{t}}_{i}
+    \;\Rightarrow\; {\rho^T}_{i} = {\rho^c}_{d}.
+    \]
+\end{frame}
