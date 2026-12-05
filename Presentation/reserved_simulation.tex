@@ -1,0 +1,133 @@
+\begin{frame}[t]
+    \frametitle{Имитационная модель: параметры}
+    \small
+    Вектор параметров производственной среды:
+    \[
+    \Theta=(\Delta^{x},\Delta^{y},\nu^{x},\nu^{y},\theta),
+    \qquad
+    0\leq\Delta^{x},\Delta^{y}<1,\quad
+    \nu^{x},\nu^{y}\geq0,\quad\theta>0.
+    \]
+
+    Для операции $u$ случайная длительность обработки:
+    \[
+    \widetilde{\pi}(u)=\pi(u)(1+\xi_u),\qquad
+    \xi_u\sim U(-\Delta^{(e(u))},\Delta^{(e(u))}),
+    \]
+    \[
+    \Delta^{(0)}=\Delta^x,\qquad \Delta^{(1)}=\Delta^y.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Имитационная модель: отказы и ремонт}
+    \small
+    Наработка до отказа и длительность ремонта:
+    \[
+    \chi\sim\mathrm{Exp}(\nu^{(e)}),\qquad
+    \widetilde{\theta}\sim\mathrm{Exp}(1/\theta),
+    \]
+    \[
+    \nu^{(0)}=\nu^x,\qquad \nu^{(1)}=\nu^y.
+    \]
+
+    При $\nu^{(e)}=0$ отказ не разыгрывается:
+    \[
+    \chi=+\infty.
+    \]
+
+    После восстановления продолжается оставшаяся часть той же операции;
+    уже выполненная работа и израсходованные материалы не восстанавливаются.
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Имитационная модель: состояние складов}
+    \small
+    Зарезервированное содержимое склада включает фактические и ожидаемые
+    полуфабрикаты:
+    \[
+    \overline{\overline{t}}_k(t^{*})
+    =\overline{t}_k(t^{*})\mathbin{\dot\cup}\mathcal{P}_k(t^{*}),
+    \qquad
+    |\overline{\overline{t}}_k(t^{*})|\leq u^T_k.
+    \]
+
+    Операция может стартовать только при выполнении условий:
+    \[
+    t^{*}\geq h(u),\qquad
+    \text{предшествующие операции машины завершены},
+    \]
+    \[
+    \text{машина свободна и исправна},\qquad
+    \text{все входные полуфабрикаты доступны}.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Имитационная модель: сроки}
+    \small
+    Длительность исполнения прогона и её отклонение:
+    \[
+    \Lambda_r=\max_{u\in\mathcal{U}}\overline{h}^{*}_r(u)-H,
+    \qquad
+    \Lambda_0=\max_{u\in\mathcal{U}}\overline{h}(u)-H,
+    \]
+    \[
+    \delta\Lambda_r=\Lambda_r-\Lambda_0,\qquad
+    D^{\mathrm{plan}}_r=\max\{0,\Lambda_r-\Lambda_0\}.
+    \]
+
+    Для заказа $i$:
+    \[
+    C_{i,r}=\max_{u\in\mathcal{U}_i}\overline{h}^{*}_r(u),
+    \qquad
+    D_{i,r}=\max\{0,C_{i,r}-h_i\}.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Имитационная модель: показатели серии}
+    \scriptsize
+    Число просроченных заказов и запаздывание:
+    \[
+    Q^{\mathrm{late}}_r=\sum_{i=1}^{Q}\mathbf{1}\{D_{i,r}>0\},
+    \quad
+    D_{\Sigma,r}=\sum_{i=1}^{Q}D_{i,r},
+    \quad
+    D_{\max,r}=\max_{1\leq i\leq Q}D_{i,r}.
+    \]
+
+    Для $N_{\Theta}$ прогонов, $\mathcal{C}_{\Theta}$ --- множество завершённых:
+    \[
+    \gamma_{\mathrm{ok}}(G,\Theta)=
+    \frac{1}{N_{\Theta}}\sum_{r\in\mathcal{C}_{\Theta}}
+    \mathbf{1}\{Q^{\mathrm{late}}_r=0\},
+    \qquad
+    \gamma_{\mathrm{dl}}(G,\Theta)=
+    \frac{1}{N_{\Theta}}\sum_{r=1}^{N_{\Theta}}b_r.
+    \]
+
+    Средние показатели рассчитываются только по завершённым прогонам:
+    \[
+    \overline{X}_{\mathrm{comp}}=
+    \frac{1}{|\mathcal{C}_{\Theta}|}
+    \sum_{r\in\mathcal{C}_{\Theta}}X_r.
+    \]
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Имитационная модель: загрузка ресурсов}
+    \small
+    Для машины $a$ при длительности наблюдения $W_r=\tau_r-H$:
+    \[
+    B_{a,r}+R_{a,r}+I_{a,r}=W_r,
+    \]
+    \[
+    \eta_{a,r}=\frac{B_{a,r}}{W_r},\qquad
+    \eta^{\mathrm{rep}}_{a,r}=\frac{R_{a,r}}{W_r},\qquad
+    \eta^{\mathrm{idle}}_{a,r}=\frac{I_{a,r}}{W_r}.
+    \]
+
+    Здесь $B_{a,r}$ --- время выполнения операций,
+    $R_{a,r}$ --- время ремонта, $I_{a,r}$ --- время ожидания.
+\end{frame}
